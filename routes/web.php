@@ -12,7 +12,7 @@ use App\Http\Controllers\Admin\PembelianController;
 use App\Http\Controllers\Admin\PemasokController;
 use App\Http\Controllers\Admin\PengeluaranController;
 use App\Http\Controllers\Admin\StokController;
-
+use App\Http\Controllers\Admin\LaporanController;
 
 Route::get('/', [KatalogController::class, 'index'])->name('katalog');
 
@@ -56,4 +56,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('pemasok', PemasokController::class)->only(['index', 'store', 'destroy']);
     Route::resource('pembelian', PembelianController::class)->only(['index', 'store']);
     Route::resource('pengeluaran', PengeluaranController::class)->only(['index', 'store', 'destroy']);
+        Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+    Route::get('/laporan/csv', [LaporanController::class, 'csv'])->name('laporan.csv');
 });

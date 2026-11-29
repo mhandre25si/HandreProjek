@@ -18,6 +18,7 @@
             <a href="{{ route('admin.pemasok.index') }}">Pemasok</a>
             <a href="{{ route('admin.pembelian.index') }}">Pembelian</a>
             <a href="{{ route('admin.pengeluaran.index') }}">Pengeluaran</a>
+            <a href="{{ route('admin.laporan.index') }}">Laporan</a>
         @endif
         <a href="{{ route('katalog') }}">Lihat situs</a>
         <form method="POST" action="{{ route('logout') }}">@csrf<button>Keluar</button></form>

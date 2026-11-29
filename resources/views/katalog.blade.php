@@ -29,5 +29,5 @@
         <p>Menu tidak ditemukan.</p>
     @endforelse
 </div>
-{{ $menu->links('pagination::default') }}
+{{ $menu->links('partials.paginasi') }}
 @endsection

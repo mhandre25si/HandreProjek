@@ -33,3 +33,12 @@ table{width:100%;border-collapse:collapse}td{padding:9px 0;border-top:1px solid 
 .pagination a,.pagination span{display:block;padding:6px 12px;border:1px solid var(--br);border-radius:8px;background:#fff}
 .pagination .active span{background:var(--g);color:#fff;border-color:var(--g)}
 @media(max-width:600px){.hero h1{font-size:22px}}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px}
+.stat b{display:block;font-size:26px}
+.meter{height:10px;border-radius:99px;background:#e2e9e1;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px}
+.tbl{overflow-x:auto}
+th{text-align:left;padding:9px 6px;background:#f4f7f3;font-size:13px}
+.tbl td{padding:9px 6px}
+.inl{display:flex;gap:6px;align-items:center}.inl select{width:auto}

@@ -38,6 +38,10 @@ class AuthController extends Controller
 
         Auth::login($user);
         return redirect()->route('katalog');
+        $role = Auth::user()->role;
+        if ($role === 'admin') return redirect()->route('admin.dashboard');
+        if ($role === 'staf')  return redirect()->route('admin.pesanan.index');
+        return redirect()->intended(route('katalog'));
     }
 
     public function logout(Request $request)

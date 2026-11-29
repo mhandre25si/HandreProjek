@@ -8,6 +8,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PesananController as AdminPesananController;
+use App\Http\Controllers\Admin\PembelianController;
+use App\Http\Controllers\Admin\PemasokController;
+use App\Http\Controllers\Admin\PengeluaranController;
+use App\Http\Controllers\Admin\StokController;
+
 
 Route::get('/', [KatalogController::class, 'index'])->name('katalog');
 
@@ -38,10 +43,17 @@ Route::middleware(['auth', 'role:admin,staf'])->prefix('admin')->name('admin.')-
     Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->name('pesanan.show');
     Route::patch('/pesanan/{pesanan}/status', [AdminPesananController::class, 'status'])->name('pesanan.status');
+    Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
+    Route::post('/stok/gerak', [StokController::class, 'gerak'])->name('stok.gerak');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::patch('/pesanan/{pesanan}/verifikasi', [AdminPesananController::class, 'verifikasi'])->name('pesanan.verifikasi');
     Route::resource('menu', MenuController::class)->except('show');
+    Route::post('/stok', [StokController::class, 'store'])->name('stok.store');
+    Route::delete('/stok/{bahan}', [StokController::class, 'destroy'])->name('stok.destroy');
+    Route::resource('pemasok', PemasokController::class)->only(['index', 'store', 'destroy']);
+    Route::resource('pembelian', PembelianController::class)->only(['index', 'store']);
+    Route::resource('pengeluaran', PengeluaranController::class)->only(['index', 'store', 'destroy']);
 });

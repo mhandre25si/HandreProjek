@@ -1,7 +1,6 @@
 @extends('layouts.publik')
 
 @section('content')
-<a href="{{ route('katalog') }}" class="btn out" style="margin-bottom:14px">← Kembali ke beranda</a>
 @php
     $urut = ['baru', 'diproses', 'dikirim', 'selesai'];
     $idx = array_search($pesanan->status, $urut);

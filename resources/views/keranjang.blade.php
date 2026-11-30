@@ -3,7 +3,12 @@
 @section('content')
 <h2>Keranjang</h2>
 @if($items->isEmpty())
-    <p>Keranjang masih kosong.<a href="{{ route('katalog') }}" class="btn">Pilih menu</a></p>
+    <div class="card kosong">
+        <div class="ikon">🛒</div>
+        <h3>Keranjang masih kosong</h3>
+        <p>Belum ada menu yang dipilih. Yuk lihat menu catering kami.</p>
+        <a href="{{ route('katalog') }}" class="btn">Pilih menu</a>
+    </div>
 @else
     <div class="card mb">
         @foreach($items as $i)

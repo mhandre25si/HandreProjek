@@ -24,11 +24,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-
-Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
-Route::post('/keranjang/{menu}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
-Route::patch('/keranjang/{menu}', [KeranjangController::class, 'ubah'])->name('keranjang.ubah');
-Route::delete('/keranjang/{menu}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/{menu}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+    Route::patch('/keranjang/{menu}', [KeranjangController::class, 'ubah'])->name('keranjang.ubah');
+    Route::delete('/keranjang/{menu}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
 
 
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {

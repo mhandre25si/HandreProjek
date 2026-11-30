@@ -1,12 +1,16 @@
 @extends('layouts.publik')
 
 @section('content')
+<a href="{{ route('katalog') }}" class="btn out" style="margin-bottom:14px">← Kembali ke beranda</a>
 @php
     $urut = ['baru', 'diproses', 'dikirim', 'selesai'];
     $idx = array_search($pesanan->status, $urut);
     $bayar = $pesanan->pembayaran;
 @endphp
-<a href="{{ route('pesanan.index') }}">← Riwayat pesanan</a>
+<div class="row" style="justify-content:flex-start;gap:8px">
+    <a href="{{ route('katalog') }}" class="btn out">← Kembali ke beranda</a>
+    <a href="{{ route('pesanan.index') }}" class="btn out">Riwayat pesanan</a>
+</div>
 <h2>Pesanan #{{ str_pad($pesanan->id, 3, '0', STR_PAD_LEFT) }}</h2>
 
 @if($pesanan->status === 'batal')
@@ -38,7 +42,10 @@
 </div>
 
 @if($pesanan->status === 'baru')
-    <form method="POST" action="{{ route('pesanan.batal', $pesanan) }}" onsubmit="return confirm('Batalkan pesanan ini?')">
+   <form method="POST" action="{{ route('pesanan.batal', $pesanan) }}"
+      data-judul="Batalkan pesanan?"
+      data-konfirmasi="Pesanan yang sudah dibatalkan tidak dapat dikembalikan."
+      data-ok="Ya, batalkan">
         @csrf @method('PATCH')<button class="btn red">Batalkan pesanan</button>
     </form>
 @endif

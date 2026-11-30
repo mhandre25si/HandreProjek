@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $snack = KategoriMenu::create(['nama_kategori' => 'Snack']);
 
         Menu::create(['kategori_id' => $nasi->id, 'nama_menu' => 'Nasi Box Ayam Bakar', 'harga' => 28000]);
-        Menu::create(['kategori_id' => $nasi->id, 'nama_menu' => 'Nasi Kuning Komplit', 'harga' => 25000]);
+       Menu::create(['kategori_id' => $nasi->id, 'nama_menu' => 'Nasi Kuning Komplit', 'harga' => 25000, 'foto' => 'menu/nasi-kuning.jpg']);
         Menu::create(['kategori_id' => $snack->id, 'nama_menu' => 'Snack Box Pisang Goreng', 'harga' => 12000]);
 
         BahanBaku::create(['nama_bahan' => 'Beras', 'satuan' => 'kg', 'stok' => 42, 'stok_minimum' => 30]);

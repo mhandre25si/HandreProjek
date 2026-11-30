@@ -29,5 +29,6 @@
     @if($errors->any())<div class="flash err">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
     @yield('content')
 </main>
+@include('partials.konfirmasi')
 </body>
 </html>

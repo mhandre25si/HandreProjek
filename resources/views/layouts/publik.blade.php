@@ -8,7 +8,7 @@
 </head>
 <body>
 <header class="bar"><div class="in">
-    <a class="brand" href="{{ route('katalog') }}">🍱 Dapur Bunda</a>
+    <a class="brand" href="{{ route('katalog') }}"> Dapur Bunda</a>
     <nav class="nav">
         <a href="{{ route('keranjang.index') }}">🛒 Keranjang ({{ array_sum(session('keranjang', [])) }})</a>
         @auth

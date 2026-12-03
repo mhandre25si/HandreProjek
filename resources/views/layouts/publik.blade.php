@@ -13,6 +13,8 @@
         <a href="{{ route('keranjang.index') }}">🛒 Keranjang ({{ array_sum(session('keranjang', [])) }})</a>
         @auth
             @if(auth()->user()->role === 'pelanggan')<a href="{{ route('pesanan.index') }}">Pesanan saya</a>@endif
+            @if(auth()->user()->role === 'admin')<a href="{{ route('admin.dashboard') }}">Panel admin</a>@endif
+            @if(auth()->user()->role === 'staf')<a href="{{ route('admin.pesanan.index') }}">Panel staf</a>@endif
             <form method="POST" action="{{ route('logout') }}">@csrf<button>Keluar</button></form>
         @else
             <a href="{{ route('login') }}">Masuk</a><a href="{{ route('register') }}">Daftar</a>

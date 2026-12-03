@@ -123,3 +123,11 @@ body.modal-buka{overflow:hidden}
   .adm-user{display:none}
 }
 @media(prefers-reduced-motion:reduce){.adm-nav a,.adm-foot a,.adm-foot button{transition:none}}
+/* Latar halaman bergambar */
+body{
+  background:
+    linear-gradient(rgba(244,247,243,.82),rgba(244,247,243,.82)),
+    url('../images/latar-halaman.jpg') center/cover fixed no-repeat;
+}
+/* Panel admin tetap polos agar tabel mudah dibaca */
+.adm-main{background:var(--bg);min-height:100vh}

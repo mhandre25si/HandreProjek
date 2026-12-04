@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dapur Bunda Catering</title>
+    <title>Dapur Handre Catering</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 <header class="bar"><div class="in">
-    <a class="brand" href="{{ route('katalog') }}"> Dapur Bunda</a>
+    <a class="brand" href="{{ route('katalog') }}"> Dapur Handre</a>
     <nav class="nav">
         <a href="{{ route('keranjang.index') }}">🛒 Keranjang ({{ array_sum(session('keranjang', [])) }})</a>
         @auth
